@@ -19,11 +19,11 @@ window.CATALOGO = {
     facebook: "DarkHellStore",         // solo el nombre/usuario de tu página
   },
 
-  categorias: ["Polos", "Poleras", "Pantalones", "Camisas", "Accesorios", "Peluches],
+  categorias: ["Polos", "Poleras", "Pantalones", "Camisas", "Accesorios", "Peluches"],
 
   productos: [
     {
-      nombre: "Mägo de Oz - Finisterra - talla L,
+      nombre: "Mägo de Oz - Finisterra - talla L",
       categoria: "Polos",
       precio: 25.0,
       descripcion: "Polo de Mago de Oz álbum Finisterra tamaño L.",
