@@ -19,6 +19,20 @@ window.CATALOGO = {
     facebook: "DarkHellStore",         // solo el nombre/usuario de tu página
   },
 
+  // Efectos visuales (pon false para apagar alguno)
+  efectos: {
+    brasas: true,                  // chispas que suben en el fondo
+    chispas: true,                 // chispas al hacer clic o tocar
+  },
+
+  // Barra de imágenes que se desliza sola.
+  // soloDestacados: false = usa todos los productos con imagen.
+  // soloDestacados: true  = usa solo los que tengan destacado: true.
+  carrusel: {
+    soloDestacados: false,
+    segundosPorImagen: 4,          // menor número = se mueve más rápido
+  },
+
   categorias: ["Polos", "Poleras", "Pantalones", "Camisas", "Accesorios", "Peluches"],
 
   productos: [
