@@ -42,6 +42,7 @@ window.CATALOGO = {
       precio: 45.00,
       descripcion: "Polo de Mago de Oz álbum Finisterra tamaño L.",
       imagen: "img/MDOTL.jpeg",
+      // enlaceCatalogo: "https://wa.me/p/NUMERO-DEL-PRODUCTO/51986081345",   // opcional: enlace del producto en tu catálogo de WhatsApp Business
       disponible: true,
     },
     {
