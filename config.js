@@ -55,20 +55,67 @@ window.CATALOGO = {
       disponible: true,
     },
     {
-      nombre: "Producto de ejemplo 2",
-      categoria: "Categoría B",
-      precio: 48.5,
-      descripcion: "Otra descripción breve. Puedes agregar tantos productos como necesites.",
-      imagen: "img/producto2.jpg",
-      disponible: true,
+      nombre: "",            // nombre de producto y talla para visualizar 
+      categoria: "Polos",    // de acuerdo a la categoría del producto  
+      precio: 1.00,         // precio del producto 
+      descripcion: "",      // descripción del producto para saber más
+      imagen: "img/",        // agregar: img/"nombre de la imagen".jpg
+      enlaceCatalogo: "",   // opcional: enlace del producto en tu catálogo de WhatsApp Business
+      disponible: true,     // true: para que esté disponible; false: para  
     },
     {
-      nombre: "Producto agotado de ejemplo",
-      categoria: "Categoría C",
-      precio: 90,
-      descripcion: "Con disponible: false aparece marcado como agotado.",
-      imagen: "",
-      disponible: false,
+      nombre: "",            // nombre de producto y talla para visualizar 
+      categoria: "Poleras",    // de acuerdo a la categoría del producto  
+      precio: 1.00,         // precio del producto 
+      descripcion: "",      // descripción del producto para saber más
+      imagen: "img/",        // agregar: img/"nombre de la imagen".jpg
+      enlaceCatalogo: "",   // opcional: enlace del producto en tu catálogo de WhatsApp Business
+      disponible: true,     // true: para que esté disponible; false: para  
+    },
+    {
+      nombre: "",            // nombre de producto y talla para visualizar 
+      categoria: "Pantalones",    // de acuerdo a la categoría del producto  
+      precio: 1.00,         // precio del producto 
+      descripcion: "",      // descripción del producto para saber más
+      imagen: "img/",        // agregar: img/"nombre de la imagen".jpg
+      enlaceCatalogo: "",   // opcional: enlace del producto en tu catálogo de WhatsApp Business
+      disponible: true,     // true: para que esté disponible; false: para  
+    },
+    {
+      nombre: "",            // nombre de producto y talla para visualizar 
+      categoria: "Camisas",    // de acuerdo a la categoría del producto  
+      precio: 1.00,         // precio del producto 
+      descripcion: "",      // descripción del producto para saber más
+      imagen: "img/",        // agregar: img/"nombre de la imagen".jpg
+      enlaceCatalogo: "",   // opcional: enlace del producto en tu catálogo de WhatsApp Business
+      disponible: true,     // true: para que esté disponible; false: para  
+    },
+    {
+      nombre: "",            // nombre de producto y talla para visualizar 
+      categoria: "Accesorios",    // de acuerdo a la categoría del producto  
+      precio: 1.00,         // precio del producto 
+      descripcion: "",      // descripción del producto para saber más
+      imagen: "img/",        // agregar: img/"nombre de la imagen".jpg
+      enlaceCatalogo: "",   // opcional: enlace del producto en tu catálogo de WhatsApp Business
+      disponible: true,     // true: para que esté disponible; false: para  
+    },
+    {
+      nombre: "",            // nombre de producto y talla para visualizar 
+      categoria: "Peluches",    // de acuerdo a la categoría del producto  
+      precio: 1.00,         // precio del producto 
+      descripcion: "",      // descripción del producto para saber más
+      imagen: "img/",        // agregar: img/"nombre de la imagen".jpg
+      enlaceCatalogo: "",   // opcional: enlace del producto en tu catálogo de WhatsApp Business
+      disponible: true,     // true: para que esté disponible; false: para  
+    },
+    {
+      nombre: "",            // nombre de producto y talla para visualizar 
+      categoria: "Peluches",    // de acuerdo a la categoría del producto  
+      precio: 1.00,         // precio del producto 
+      descripcion: "",      // descripción del producto para saber más
+      imagen: "img/",        // agregar: img/"nombre de la imagen".jpg
+      enlaceCatalogo: "",   // opcional: enlace del producto en tu catálogo de WhatsApp Business
+      disponible: true,     // true: para que esté disponible; false: para  
     },
   ],
 };
