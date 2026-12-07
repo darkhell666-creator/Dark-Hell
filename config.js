@@ -27,7 +27,7 @@ window.CATALOGO = {
       categoria: "Polos",
       precio: 45.00,
       descripcion: "Polo de Mago de Oz álbum Finisterra tamaño L.",
-      imagen: "img/MDOTL.jpg",
+      imagen: "img/MDOTL.jpeg",
       disponible: true,
     },
     {
