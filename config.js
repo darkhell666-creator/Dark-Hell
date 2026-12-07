@@ -35,7 +35,7 @@ window.CATALOGO = {
     imagenes: [
       { imagen: "img/MDOTL.jpeg", titulo: "Mägo de Oz", buscar: "Mägo de Oz" },
     ],
-    fondo: "",                     // foto de fondo del carrusel, ej. "img/fondo.jpg" (vacío = sin foto)
+    fondo: "img/fondo.jpg",                     // foto de fondo del carrusel, ej. "img/fondo.jpg" (vacío = sin foto)
     oscurecerFondo: 0.55,          // de 0 a 1: qué tanto se oscurece la foto de fondo
     espacioFondo: 36,              // espacio (en píxeles) arriba y abajo de las fotos; más número = franja más alta
     soloDestacados: false,         // solo se usa si la lista "imagenes" está vacía
