@@ -32,7 +32,9 @@ border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 
 font:inherit;font-size:16px;padding:0 16px 0 42px}
 .search input:focus{outline:none;border-color:var(--accent)}
 
-.carousel{overflow:hidden;margin:0 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.carousel{margin:0 0 6px;padding:12px 0;background-size:cover;background-position:center}
+.carousel.conFondo{border-block:1px solid var(--line);padding:16px 0}
+.viewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .track{display:flex;width:max-content;animation:marquee var(--dur,40s) linear infinite}
 .carousel:hover .track,.carousel:focus-within .track,.carousel:active .track{animation-play-state:paused}
 @keyframes marquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}
@@ -69,7 +71,7 @@ main{padding:6px 0 90px}
 .fab svg{width:28px;height:28px;fill:#06220f}
 @media (min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}.slide{width:190px}}
 @media (min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.filters{justify-content:center}.slide{width:220px}}
-@media (prefers-reduced-motion:reduce){.track{animation:none}.carousel{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.viewport{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
 
 /* Fondo dinámico y efectos */
 .bg{position:fixed;inset:0;z-index:-2;pointer-events:none;
@@ -106,7 +108,7 @@ linear-gradient(180deg,#0c0c10,#09090b)}
   </div>
 </div>
 
-<section class="carousel" id="carousel" aria-label="Artículos destacados" hidden><div class="track" id="track"></div></section>
+<section class="carousel" id="carousel" aria-label="Artículos destacados" hidden><div class="viewport"><div class="track" id="track"></div></div></section>
 
 <nav class="filters" id="filters" aria-label="Filtrar por categoría"></nav>
 
@@ -158,22 +160,41 @@ var b=el("button","chip",c);b.type="button";b.setAttribute("aria-pressed",c===ac
 b.addEventListener("click",function(){setChip(c);render();});filters.appendChild(b);});
 if(cats.length<2)filters.hidden=true;
 
-/* Carrusel automático */
-var base=P.filter(function(p){return safeUrl(p.imagen)&&(!R.soloDestacados||p.destacado===true);});
-if(base.length){
-var track=document.getElementById("track"),list=[];
-while(list.length<8)list=list.concat(base);
+/* Carrusel automático e infinito */
+var carEl=document.getElementById("carousel"),track=document.getElementById("track"),cItems=[];
+if(Array.isArray(R.imagenes)&&R.imagenes.length){
+cItems=R.imagenes.map(function(x){return typeof x==="string"?{imagen:x}:x;}).filter(function(x){return x&&safeUrl(x.imagen);});
+}else{
+cItems=P.filter(function(p){return safeUrl(p.imagen)&&(!R.soloDestacados||p.destacado===true);}).map(function(p){return{imagen:p.imagen,titulo:p.nombre,buscar:p.nombre};});}
 function slide(p,hidden){
 var b=el("button","slide");b.type="button";if(hidden){b.setAttribute("aria-hidden","true");b.tabIndex=-1;}
-var im=document.createElement("img");im.src=safeUrl(p.imagen);im.alt=hidden?"":(p.nombre||"");im.loading="lazy";im.draggable=false;
-im.onerror=function(){b.remove();};b.appendChild(im);b.appendChild(el("span",null,p.nombre||""));
-b.addEventListener("click",function(){q.value=p.nombre||"";setChip("Todos");render();document.getElementById("productos").scrollIntoView({behavior:"smooth"});});
+var im=document.createElement("img");im.src=safeUrl(p.imagen);im.alt=hidden?"":(p.titulo||"");im.draggable=false;b.appendChild(im);
+if(p.titulo)b.appendChild(el("span",null,p.titulo));
+if(p.buscar)b.addEventListener("click",function(){q.value=p.buscar;setChip("Todos");render();document.getElementById("productos").scrollIntoView({behavior:"smooth"});});
+else b.style.cursor="default";
 return b;}
-list.forEach(function(p){track.appendChild(slide(p,false));});
-list.forEach(function(p){track.appendChild(slide(p,true));});
+function buildCarousel(){
+track.textContent="";
+cItems.forEach(function(p){track.appendChild(slide(p,false));});
+var one=track.offsetWidth||1,reps=Math.max(1,Math.ceil(innerWidth*1.2/one)),half=[];
+for(var i=0;i<reps;i++)half=half.concat(cItems);
+track.textContent="";
+half.forEach(function(p){track.appendChild(slide(p,false));});
+half.forEach(function(p){track.appendChild(slide(p,true));});
 var sec=Number(R.segundosPorImagen)>0?Number(R.segundosPorImagen):4;
-track.style.setProperty("--dur",(list.length*sec)+"s");
-document.getElementById("carousel").hidden=false;}
+track.style.setProperty("--dur",(half.length*sec)+"s");}
+function startCarousel(){
+if(!cItems.length)return;
+var bg=safeUrl(R.fondo);
+if(bg){var d=Number(R.oscurecerFondo);if(!(d>=0&&d<=1))d=.55;
+var u=bg.replace(/["'()\\]/g,function(c){return"%"+c.charCodeAt(0).toString(16);});
+carEl.style.backgroundImage="linear-gradient(rgba(10,10,13,"+d+"),rgba(10,10,13,"+d+")),url('"+u+"')";carEl.classList.add("conFondo");}
+carEl.hidden=false;buildCarousel();
+var rt;addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(buildCarousel,250);});}
+(function(){var ok=[],pend=cItems.length;
+if(!pend)return;
+function done(){if(--pend===0){cItems=ok.filter(Boolean);startCarousel();}}
+cItems.forEach(function(x,i){var t=new Image();t.onload=function(){ok[i]=x;done();};t.onerror=done;t.src=safeUrl(x.imagen);});})();
 
 /* Productos agrupados por categoría */
 var secs=document.getElementById("secs"),empty=document.getElementById("empty");
