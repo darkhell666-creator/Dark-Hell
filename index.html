@@ -188,7 +188,7 @@ var b=el("div","body");b.appendChild(el("h3",null,p.nombre||""));b.appendChild(e
 var row=el("div","row");row.appendChild(el("span","price",price(p.precio)));
 var btn=el("a","btn");
 if(p.disponible===false||!wa){btn.classList.add("off");btn.textContent=p.disponible===false?"No disponible":"Sin contacto";}
-else{var cl=String(p.enlaceCatalogo||"").trim(),ab=/^https:\/\/wa\.me\//i.test(cl)?cl:(src?absUrl(src):"");btn.href=waLink('"'+(p.nombre||"")+'" ('+price(p.precio)+")"+(ab?"\n"+ab:""));btn.target="_blank";btn.rel="noopener noreferrer";btn.innerHTML=ICON.wa;btn.appendChild(document.createTextNode("Pedir"));}
+else{var cl=String(p.enlaceCatalogo||"").trim(),ok=/^https:\/\/wa\.me\//i.test(cl),ab=src?absUrl(src):"";btn.href=ok?cl:waLink('"'+(p.nombre||"")+'" ('+price(p.precio)+")"+(ab?"\n"+ab:""));btn.target="_blank";btn.rel="noopener noreferrer";btn.innerHTML=ICON.wa;btn.appendChild(document.createTextNode("Pedir"));}
 row.appendChild(btn);b.appendChild(row);c.appendChild(b);return c;}
 function render(){
 secs.textContent="";var term=norm(q.value),total=0;
