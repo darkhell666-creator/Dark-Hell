@@ -25,11 +25,19 @@ window.CATALOGO = {
     chispas: true,                 // chispas al hacer clic o tocar
   },
 
-  // Barra de imágenes que se desliza sola.
-  // soloDestacados: false = usa todos los productos con imagen.
-  // soloDestacados: true  = usa solo los que tengan destacado: true.
+  // Barra de imágenes que se desliza sola, sin cortes.
   carrusel: {
-    soloDestacados: false,
+    // Elige tú qué fotos aparecen. Cada una lleva:
+    //   imagen: ruta de la foto (obligatoria)
+    //   titulo: texto sobre la foto (opcional)
+    //   buscar: al tocar la foto, filtra productos con ese texto (opcional)
+    // Si dejas la lista vacía [], usa las fotos de todos los productos.
+    imagenes: [
+      { imagen: "img/MDOTL.jpeg", titulo: "Mägo de Oz", buscar: "Mägo de Oz" },
+    ],
+    fondo: "",                     // foto de fondo del carrusel, ej. "img/fondo.jpg" (vacío = sin foto)
+    oscurecerFondo: 0.55,          // de 0 a 1: qué tanto se oscurece la foto de fondo
+    soloDestacados: false,         // solo se usa si la lista "imagenes" está vacía
     segundosPorImagen: 4,          // menor número = se mueve más rápido
   },
 
