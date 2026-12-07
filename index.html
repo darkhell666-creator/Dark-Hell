@@ -134,6 +134,7 @@ function norm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/
 function price(n){var v=Number(n);if(!isFinite(v))return"";return(M.moneda||"")+" "+v.toLocaleString("es-PE",{minimumFractionDigits:2,maximumFractionDigits:2});}
 
 var wa=slug(K.whatsapp).replace(/\D/g,"");
+function absUrl(u){if(!/^https?:$/.test(location.protocol))return"";try{return new URL(u,location.href).href;}catch(e){return"";}}
 function waLink(x){if(!wa)return"";return"https://wa.me/"+wa+"?text="+encodeURIComponent((K.mensajeWhatsapp||"Hola")+(x?" "+x:""));}
 
 /* Encabezado */
@@ -187,7 +188,7 @@ var b=el("div","body");b.appendChild(el("h3",null,p.nombre||""));b.appendChild(e
 var row=el("div","row");row.appendChild(el("span","price",price(p.precio)));
 var btn=el("a","btn");
 if(p.disponible===false||!wa){btn.classList.add("off");btn.textContent=p.disponible===false?"No disponible":"Sin contacto";}
-else{btn.href=waLink('"'+(p.nombre||"")+'" ('+price(p.precio)+")");btn.target="_blank";btn.rel="noopener noreferrer";btn.innerHTML=ICON.wa;btn.appendChild(document.createTextNode("Pedir"));}
+else{var cl=String(p.enlaceCatalogo||"").trim(),ab=/^https:\/\/wa\.me\//i.test(cl)?cl:(src?absUrl(src):"");btn.href=waLink('"'+(p.nombre||"")+'" ('+price(p.precio)+")"+(ab?"\n"+ab:""));btn.target="_blank";btn.rel="noopener noreferrer";btn.innerHTML=ICON.wa;btn.appendChild(document.createTextNode("Pedir"));}
 row.appendChild(btn);b.appendChild(row);c.appendChild(b);return c;}
 function render(){
 secs.textContent="";var term=norm(q.value),total=0;
