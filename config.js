@@ -14,7 +14,7 @@ window.CATALOGO = {
 
   contacto: {
     whatsapp: "51986081345",       // número con código de país, sin + ni espacios
-    mensajeWhatsapp: "Hola, me interesa este producto:",
+    mensajeWhatsapp: "Hola, me interesa este producto",
     instagram: "darkhell.666",       // solo el usuario, sin @
     facebook: "DarkHellStore",         // solo el nombre/usuario de tu página
   },
@@ -23,9 +23,9 @@ window.CATALOGO = {
 
   productos: [
     {
-      nombre: "Mägo de Oz - Finisterra - talla L",
+      nombre: "Mägo de Oz Finisterra talla L",
       categoria: "Polos",
-      precio: 25.0,
+      precio: 45.00,
       descripcion: "Polo de Mago de Oz álbum Finisterra tamaño L.",
       imagen: "img/MDOTL.jpg",
       disponible: true,
